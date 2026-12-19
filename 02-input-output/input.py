@@ -1,12 +1,8 @@
-course = "Learn Python"
-module = 8
-city = "London"
+# Read the name
+name = input()
 
-# Print at least three messages with data
+# Read the town
+town = input()
 
-print("Welcome to", course)
-print("You are currently studying module", module)
-print("Your city is", city)
-
-# Use several variables and the sep parameter
-print("Course:", course, "Module:", module, "City:", city, sep=" | ")
+# Print a message with both values
+print("Hi", name, "from", town + "!")
