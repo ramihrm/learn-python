@@ -1,28 +1,32 @@
 # Print the menu
-print("1. Add")
-print("2. Subtract")
-print("3. Multiply")
-print("4. Divide")
-print("0. Exit")
+while True:
+    print("1. Add")
+    print("2. Subtract")
+    print("3. Multiply")
+    print("4. Divide")
+    print("0. Exit")
 
-choice = input("Choose an option: ")
+    choice = input("Choose an option: ")
 
-# Read two numbers and calculate
-if choice in ["1", "2", "3", "4"]:
-    a = float(input())
-    b = float(input())
+    if choice == "0":
+        print("Goodbye!")
+        break
 
-    if choice == "1":
-        print(a + b)
-    elif choice == "2":
-        print(a - b)
-    elif choice == "3":
-        print(a * b)
-    elif choice == "4":
-        if b != 0:
-            print(a / b)
-        else:
-            print("Cannot divide by zero")
+    elif choice in ["1", "2", "3", "4"]:
+        a = float(input("Enter first number: "))
+        b = float(input("Enter second number: "))
 
-elif choice == "0":
-    print("Exit")
+        if choice == "1":
+            print(a + b)
+        elif choice == "2":
+            print(a - b)
+        elif choice == "3":
+            print(a * b)
+        elif choice == "4":
+            if b != 0:
+                print(a / b)
+            else:
+                print("Cannot divide by zero")
+
+    else:
+        print("Unknown option. Please try again.")
