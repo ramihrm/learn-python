@@ -1,4 +1,3 @@
-# Print the menu
 while True:
     print("1. Add")
     print("2. Subtract")
@@ -9,12 +8,11 @@ while True:
     choice = input("Choose an option: ")
 
     if choice == "0":
-        print("Goodbye!")
         break
 
-    elif choice in ["1", "2", "3", "4"]:
-        a = float(input("Enter first number: "))
-        b = float(input("Enter second number: "))
+    if choice in ["1", "2", "3", "4"]:
+        a = float(input())
+        b = float(input())
 
         if choice == "1":
             print(a + b)
@@ -27,6 +25,3 @@ while True:
                 print(a / b)
             else:
                 print("Cannot divide by zero")
-
-    else:
-        print("Unknown option. Please try again.")
