@@ -1,23 +1,10 @@
-def total(expenses):
-    return sum(expenses)
-
-
-def load(path):
+def amount(text):
     try:
-        with open(path, encoding="utf-8") as file:
-            return [int(line.strip()) for line in file]
-    except FileNotFoundError:
-        return []
+        value = int(text)
+    except ValueError:
+        return None
+
+    return value if value > 0 else None
 
 
-def save(path, expenses):
-    with open(path, "w", encoding="utf-8") as file:
-        for amount in expenses:
-            file.write(f"{amount}\n")
-
-
-expenses = [100, 250, 50]
-save("expenses.txt", expenses)
-
-loaded = load("expenses.txt")
-print(total(loaded))
+print(amount("0"), amount("-5"), amount("250"))
