@@ -1,8 +1,2 @@
-s = "Sosnowiec"
-count = 0
-
-for char in s:
-    if char == "o":
-        count += 1
-
-print(count)
+numbers = [4, 8, 12]
+print(numbers[1])
