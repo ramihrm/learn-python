@@ -2,23 +2,22 @@ def total(expenses):
     return sum(expenses)
 
 
-def add_expense(expenses):
-    cents = int(input("Cents: "))
-    expenses.append(cents)
+def load(path):
+    try:
+        with open(path, encoding="utf-8") as file:
+            return [int(line.strip()) for line in file]
+    except FileNotFoundError:
+        return []
 
 
-def main():
-    expenses = []
-
-    while True:
-        choice = input("1 add, 2 total, 0 exit: ")
-
-        if choice == "1":
-            add_expense(expenses)
-        elif choice == "2":
-            print(total(expenses))
-        elif choice == "0":
-            break
+def save(path, expenses):
+    with open(path, "w", encoding="utf-8") as file:
+        for amount in expenses:
+            file.write(f"{amount}\n")
 
 
-main()
+expenses = [100, 250, 50]
+save("expenses.txt", expenses)
+
+loaded = load("expenses.txt")
+print(total(loaded))
