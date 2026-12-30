@@ -1,108 +1,46 @@
-"""Draws a bouquet of flowers. Run with: python bouquet.py"""
-import random
-import turtle
-
-TIE = (0, -130)  # where the stems are gathered
+"""Saves a bouquet of flowers as bouquet.svg (no screen needed)."""
 
 # (x, y, petal color, size)
 FLOWERS = [
-    (-130, 90, "#e63971", 34), (-70, 160, "#ffb703", 36),
-    (10, 190, "#d62828", 40), (90, 155, "#9d4edd", 36),
-    (140, 80, "#ff7b54", 34), (-60, 70, "#ff8fab", 38),
-    (50, 80, "#f72585", 38), (-5, 115, "#ffffff", 32),
+    (170, 210, "#e63971", 40), (230, 140, "#ffb703", 42),
+    (310, 110, "#d62828", 46), (390, 145, "#9d4edd", 42),
+    (440, 220, "#ff7b54", 40), (240, 230, "#ff8fab", 44),
+    (350, 220, "#f72585", 44), (295, 185, "#ffffff", 38),
 ]
 
 
-def jump(t, x, y):
-    t.penup()
-    t.goto(x, y)
-    t.pendown()
+def flower(x, y, color, size):
+    petals = "".join(
+        f'<ellipse cx="{x}" cy="{y - size / 2}" rx="{size / 3}" ry="{size / 1.8}" '
+        f'fill="{color}" stroke="#7a1f3d" transform="rotate({a} {x} {y})"/>'
+        for a in range(0, 360, 45)
+    )
+    return petals + f'<circle cx="{x}" cy="{y}" r="{size / 3}" fill="#ffd60a"/>'
 
 
-def shape(t, points, color):
-    jump(t, *points[0])
-    t.color(color)
-    t.begin_fill()
-    for p in points[1:]:
-        t.goto(p)
-    t.goto(points[0])
-    t.end_fill()
+parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650">',
+         '<rect width="600" height="650" fill="#fdf0f3"/>']
 
+# stems
+for x, y, _, _ in FLOWERS:
+    parts.append(f'<path d="M300 430 L{x} {y}" stroke="#2d6a4f" stroke-width="7"/>')
+    parts.append(f'<path d="M300 430 L{300 - (x - 300) * 0.3} 560" stroke="#2d6a4f" stroke-width="7"/>')
 
-def petal(t, x, y, heading, length, color):
-    jump(t, x, y)
-    t.setheading(heading - 30)
-    t.color("#7a1f3d", color)
-    t.pensize(1)
-    t.begin_fill()
-    for _ in range(2):
-        t.circle(length, 60)
-        t.left(120)
-    t.end_fill()
+# leaves
+for angle in (-70, -45, 45, 70):
+    parts.append(f'<ellipse cx="300" cy="260" rx="28" ry="80" fill="#52b788" '
+                 f'transform="rotate({angle} 300 420)"/>')
 
+parts += [flower(*f) for f in FLOWERS]
 
-def stem(t, x, y):
-    jump(t, x * -0.3, -240)
-    t.color("#2d6a4f")
-    t.pensize(6)
-    t.goto(TIE)
-    t.goto(x, y)
+# paper wrap and ribbon
+parts.append('<path d="M185 310 L300 530 L300 390 Z" fill="#e9c9a0"/>')
+parts.append('<path d="M415 310 L300 530 L300 390 Z" fill="#ddb892"/>')
+parts.append('<path d="M300 430 L245 405 L245 455 Z M300 430 L355 405 L355 455 Z '
+             'M300 430 L265 500 L290 495 Z M300 430 L335 500 L310 495 Z" fill="#c1121f"/>')
+parts.append('<circle cx="300" cy="430" r="12" fill="#780000"/></svg>')
 
+with open("bouquet.svg", "w") as file:
+    file.write("\n".join(parts))
 
-def leaves(t):
-    for x, heading in [(-20, 160), (20, 20), (-15, 130), (15, 50),
-                       (-5, 105), (5, 75)]:
-        petal(t, x, -60, heading, random.randint(100, 140), "#52b788")
-
-
-def flower(t, x, y, color, size):
-    for i in range(8):
-        petal(t, x, y, i * 45, size, color)
-    for i in range(6):
-        petal(t, x, y, i * 60 + 22, size * 0.6, color)
-    jump(t, x, y)
-    t.dot(int(size * 0.6), "#ffd60a")
-    for _ in range(12):  # pollen
-        jump(t, x + random.randint(-7, 7), y + random.randint(-7, 7))
-        t.dot(3, "#9c6644")
-
-
-def wrapping(t):
-    shape(t, [(-115, -20), (0, -230), (0, -100)], "#e9c9a0")
-    shape(t, [(115, -20), (0, -230), (0, -100)], "#ddb892")
-
-
-def ribbon(t):
-    x, y = TIE
-    shape(t, [(x, y), (x - 55, y + 25), (x - 55, y - 25)], "#c1121f")
-    shape(t, [(x, y), (x + 55, y + 25), (x + 55, y - 25)], "#c1121f")
-    shape(t, [(x, y), (x - 35, y - 70), (x - 12, y - 65)], "#a4161a")
-    shape(t, [(x, y), (x + 35, y - 70), (x + 12, y - 65)], "#a4161a")
-    jump(t, x, y)
-    t.dot(22, "#780000")
-
-
-def main():
-    screen = turtle.Screen()
-    screen.setup(600, 650)
-    screen.bgcolor("#fdf0f3")
-    screen.title("A bouquet for you")
-    screen.tracer(4)  # raise to draw faster
-
-    t = turtle.Turtle()
-    t.hideturtle()
-
-    for x, y, _, _ in FLOWERS:
-        stem(t, x, y)
-    leaves(t)
-    for f in FLOWERS:
-        flower(t, *f)
-    wrapping(t)
-    ribbon(t)
-
-    screen.update()
-    screen.exitonclick()
-
-
-if __name__ == "__main__":
-    main()
+print("Saved bouquet.svg")
